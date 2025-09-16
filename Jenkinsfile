@@ -4,7 +4,7 @@ pipeline {
     stages {
         stage('compile code') {
             steps {
-              sh '/opt/maven/bin/mvn compile '
+              sh 'mvn compile'
             }
         }
         stage('PMD code-review') {
@@ -34,7 +34,7 @@ pipeline {
         
         stage('package app') {
             steps {
-                sh '/opt/maven/bin/mvn package'
+                sh 'mvn package'
             }
         }
         stage('publish app to jfrog') {
